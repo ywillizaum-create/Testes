@@ -1,0 +1,628 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="RBX657052386152">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="RBX377731901509">
+      <Properties>
+        <string name="Name">Modules</string>
+      </Properties>
+      <Item class="ModuleScript" referent="RBX782858381891">
+        <Properties>
+          <string name="Name">GameConfig.lua</string>
+          <ProtectedString name="Source">local Config = {}
+Config.DataStoreName = "AdventureRPG_PlayerData_v1"
+Config.MaxLevel = 2500
+Config.AutoSaveSeconds = 60
+Config.PvPEnabled = true
+Config.OwnerUserId = 0 -- COLOQUE AQUI SEU USERID
+Config.AdminUserIds = { } -- UserIds autorizados; nunca use nomes
+Config.StartingMoney = 500
+Config.GachaPrice = 250
+Config.DuplicateCompensation = 100
+Config.NPCSpawnFolder = "NPCs"
+Config.SafeZoneRadius = 0
+return Config
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX920966312854">
+        <Properties>
+          <string name="Name">ProgressionConfig.lua</string>
+          <ProtectedString name="Source">local C = {}
+C.MaxLevel = 2500
+function C.XPToNext(level)
+    return math.floor(100 + (level ^ 1.35) * 18)
+end
+return C
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX556555018889">
+        <Properties>
+          <string name="Name">AuraConfig.lua</string>
+          <ProtectedString name="Source">local C = {}
+C.Auras = {
+ Infernal={Weapon="InfernalKatana",Rarity="Legendary",Chance=5,Skills={
+  Z={Name="Flame Cut",Damage=35,Cooldown=5,Range=16,Radius=7,Kind="Slash"},X={Name="Cinder Dash",Damage=48,Cooldown=9,Range=22,Radius=8,Kind="Dash"},C={Name="Inferno Ring",Damage=60,Cooldown=14,Range=12,Radius=13,Kind="Ring"},V={Name="Meteor Brand",Damage=85,Cooldown=22,Range=30,Radius=10,Kind="Meteor"},F={Name="Hellstorm",Damage=110,Cooldown=32,Range=18,Radius=18,Kind="Storm"}}},
+ Thunder={Weapon="ThunderSpear",Rarity="Epic",Chance=20,Skills={
+  Z={Name="Volt Thrust",Damage=32,Cooldown=4,Range=20,Radius=5,Kind="Pierce"},X={Name="Chain Lightning",Damage=45,Cooldown=9,Range=25,Radius=9,Kind="Chain"},C={Name="Thunder Cage",Damage=55,Cooldown=13,Range=14,Radius=11,Kind="Cage"},V={Name="Skyfall Bolt",Damage=82,Cooldown=21,Range=32,Radius=8,Kind="Bolt"},F={Name="Storm Field",Damage=105,Cooldown=30,Range=18,Radius=17,Kind="Field"}}},
+ Void={Weapon="VoidBlade",Rarity="Rare",Chance=30,Skills={
+  Z={Name="Rift Slice",Damage=30,Cooldown=4,Range=17,Radius=6,Kind="Rift"},X={Name="Gravity Well",Damage=42,Cooldown=10,Range=20,Radius=12,Kind="Pull"},C={Name="Void Step",Damage=52,Cooldown=13,Range=24,Radius=7,Kind="TeleportStrike"},V={Name="Black Hole",Damage=78,Cooldown=22,Range=25,Radius=13,Kind="BlackHole"},F={Name="Abyss Collapse",Damage=100,Cooldown=31,Range=18,Radius=18,Kind="Collapse"}}},
+ Divine={Weapon="DivineSword",Rarity="Legendary",Chance=5,Skills={
+  Z={Name="Radiant Edge",Damage=34,Cooldown=5,Range=18,Radius=7,Kind="LightSlash"},X={Name="Sanctuary",Damage=20,Cooldown=12,Range=12,Radius=12,Kind="HealPulse"},C={Name="Judgment Spear",Damage=58,Cooldown=14,Range=28,Radius=8,Kind="Spear"},V={Name="Solar Burst",Damage=84,Cooldown=22,Range=16,Radius=15,Kind="Solar"},F={Name="Celestial Wrath",Damage=108,Cooldown=32,Range=22,Radius=19,Kind="Wrath"}}},
+ Dragon={Weapon="DragonFists",Rarity="Mythic",Chance=1,Skills={
+  Z={Name="Dragon Jab",Damage=38,Cooldown=5,Range=12,Radius=6,Kind="Punch"},X={Name="Flame Breath",Damage=52,Cooldown=10,Range=24,Radius=10,Kind="Breath"},C={Name="Wing Breaker",Damage=65,Cooldown=15,Range=18,Radius=12,Kind="Uppercut"},V={Name="Dragon Dive",Damage=90,Cooldown=23,Range=28,Radius=11,Kind="Dive"},F={Name="Elder Dragon",Damage=120,Cooldown=34,Range=20,Radius=20,Kind="DragonRoar"}}}
+}
+C.TotalChance=0
+for _,a in pairs(C.Auras) do C.TotalChance += a.Chance end
+return C
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX227955127410">
+        <Properties>
+          <string name="Name">NPCConfig.lua</string>
+          <ProtectedString name="Source">return {
+ Enemy={DisplayName="Bandit",Level=5,MaxHealth=180,Damage=12,XP=65,Money=35,Respawn=8,DetectionRange=65,AttackRange=5,AttackCooldown=1.5,WalkSpeed=13},
+ QuestGiver={DisplayName="Mission Scout"}, Gacha={DisplayName="Aura Dealer"}
+}
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX500219593179">
+        <Properties>
+          <string name="Name">MissionConfig.lua</string>
+          <ProtectedString name="Source">return {
+ BanditHunt={Name="Bandit Hunt",Description="Derrote 5 bandidos.",RequiredLevel=1,Target="Bandit",Amount=5,XP=250,Money=400},
+ AdvancedHunt={Name="Advanced Hunt",Description="Derrote 10 bandidos.",RequiredLevel=10,Target="Bandit",Amount=10,XP=700,Money=1000}
+}
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX986165482952">
+        <Properties>
+          <string name="Name">AdminConfig.lua</string>
+          <ProtectedString name="Source">return { AdminUserIds={ }, OwnerUserId=0 }
+</ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="RBX242573765083">
+      <Properties>
+        <string name="Name">Remotes</string>
+      </Properties>
+      <Item class="RemoteEvent" referent="RBX941114521944">
+        <Properties>
+          <string name="Name">CombatRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX515479942619">
+        <Properties>
+          <string name="Name">AbilityRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX669327494367">
+        <Properties>
+          <string name="Name">BlockRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX36643586509">
+        <Properties>
+          <string name="Name">DashRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX833877415200">
+        <Properties>
+          <string name="Name">GachaRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX302480923877">
+        <Properties>
+          <string name="Name">GachaResult</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX893863278928">
+        <Properties>
+          <string name="Name">MissionRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX467033580756">
+        <Properties>
+          <string name="Name">ClanRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX989733688329">
+        <Properties>
+          <string name="Name">AdminRequest</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX900362594832">
+        <Properties>
+          <string name="Name">EquipAura</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX547201634792">
+        <Properties>
+          <string name="Name">StateUpdate</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX462075676552">
+        <Properties>
+          <string name="Name">Notify</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX795961352546">
+        <Properties>
+          <string name="Name">FX</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX348390278473">
+        <Properties>
+          <string name="Name">OpenGacha</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX823638720495">
+        <Properties>
+          <string name="Name">OpenMissions</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteEvent" referent="RBX719000466496">
+        <Properties>
+          <string name="Name">Announcement</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteFunction" referent="RBX717961409243">
+        <Properties>
+          <string name="Name">GetState</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="RBX438535021853">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="RBX214569696824">
+      <Properties>
+        <string name="Name">Services</string>
+      </Properties>
+      <Item class="ModuleScript" referent="RBX856910909897">
+        <Properties>
+          <string name="Name">DataService.lua</string>
+          <ProtectedString name="Source">local Players=game:GetService("Players")
+local DataStoreService=game:GetService("DataStoreService")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local GameConfig=require(ReplicatedStorage.Modules.GameConfig)
+local Store=DataStoreService:GetDataStore(GameConfig.DataStoreName)
+local DataService={Profiles={}}
+local DEFAULT={Level=1,XP=0,Money=GameConfig.StartingMoney,Aura="",OwnedAuras={},Weapons={},ActiveMission="",MissionProgress=0,Clan="",MutedUntil=0}
+local function clone(t) local n={} for k,v in pairs(t) do n[k]=type(v)=="table" and clone(v) or v end return n end
+function DataService:Get(player) return self.Profiles[player.UserId] end
+function DataService:Save(player)
+ local data=self:Get(player); if not data then return false end
+ local ok,err=pcall(function() Store:UpdateAsync("u_"..player.UserId,function() return data end) end)
+ if not ok then warn("[DataService] Save failed",player.UserId,err) end
+ return ok
+end
+function DataService:Load(player)
+ local data
+ local ok,err=pcall(function() data=Store:GetAsync("u_"..player.UserId) end)
+ if not ok then warn("[DataService] Load failed",player.UserId,err) end
+ if type(data)~="table" then data=clone(DEFAULT) else for k,v in pairs(DEFAULT) do if data[k]==nil then data[k]=type(v)=="table" and clone(v) or v end end end
+ self.Profiles[player.UserId]=data
+ local ls=Instance.new("Folder"); ls.Name="leaderstats"; ls.Parent=player
+ local level=Instance.new("IntValue"); level.Name="Level"; level.Value=data.Level; level.Parent=ls
+ local money=Instance.new("IntValue"); money.Name="Money"; money.Value=data.Money; money.Parent=ls
+ player:SetAttribute("XP",data.XP); player:SetAttribute("Aura",data.Aura); player:SetAttribute("Clan",data.Clan)
+ return data
+end
+function DataService:Init()
+ Players.PlayerAdded:Connect(function(p) self:Load(p) end)
+ Players.PlayerRemoving:Connect(function(p) self:Save(p); self.Profiles[p.UserId]=nil end)
+ for _,p in ipairs(Players:GetPlayers()) do task.spawn(function() self:Load(p) end) end
+ task.spawn(function() while task.wait(GameConfig.AutoSaveSeconds) do for _,p in ipairs(Players:GetPlayers()) do task.spawn(function() self:Save(p) end) end end end)
+ game:BindToClose(function() for _,p in ipairs(Players:GetPlayers()) do self:Save(p) end task.wait(2) end)
+end
+return DataService
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX34198109833">
+        <Properties>
+          <string name="Name">ProgressionService.lua</string>
+          <ProtectedString name="Source">local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local Config=require(ReplicatedStorage.Modules.ProgressionConfig)
+local Progression={}
+function Progression:Init(Data,Remotes)
+ self.Data=Data; self.Remotes=Remotes
+ Remotes.GetState.OnServerInvoke=function(p) return self:State(p) end
+end
+function Progression:State(p)
+ local d=self.Data:Get(p); if not d then return nil end
+ return {Level=d.Level,XP=d.XP,XPToNext=Config.XPToNext(d.Level),Money=d.Money,Aura=d.Aura,OwnedAuras=d.OwnedAuras,Clan=d.Clan,ActiveMission=d.ActiveMission,MissionProgress=d.MissionProgress}
+end
+function Progression:Sync(p)
+ local d=self.Data:Get(p); if not d then return end
+ local ls=p:FindFirstChild("leaderstats"); if ls then ls.Level.Value=d.Level; ls.Money.Value=d.Money end
+ p:SetAttribute("XP",d.XP); p:SetAttribute("Aura",d.Aura); p:SetAttribute("Clan",d.Clan)
+ self.Remotes.StateUpdate:FireClient(p,self:State(p))
+end
+function Progression:AddXP(p,amount)
+ local d=self.Data:Get(p); if not d then return end
+ d.XP+=math.max(0,math.floor(amount)); local gained=0
+ while d.Level&lt;Config.MaxLevel and d.XP&gt;=Config.XPToNext(d.Level) do d.XP-=Config.XPToNext(d.Level); d.Level+=1; gained+=1 end
+ self:Sync(p); if gained&gt;0 then self.Remotes.Notify:FireClient(p,"Level up! Nível "..d.Level,"Success") end
+end
+function Progression:AddMoney(p,amount)
+ local d=self.Data:Get(p); if not d then return end; d.Money=math.max(0,d.Money+math.floor(amount)); self:Sync(p)
+end
+function Progression:SetLevel(p,level)
+ local d=self.Data:Get(p); if not d then return end; d.Level=math.clamp(math.floor(level),1,Config.MaxLevel); d.XP=0; self:Sync(p)
+end
+return Progression
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX848468151052">
+        <Properties>
+          <string name="Name">CombatService.lua</string>
+          <ProtectedString name="Source">local Players=game:GetService("Players")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local GameConfig=require(ReplicatedStorage.Modules.GameConfig)
+local Combat={Cooldowns={},Blocking={}}
+local function root(m) return m and m:FindFirstChild("HumanoidRootPart") end
+function Combat:Init(Data,Progression,Remotes,NPCService)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes; self.NPCService=NPCService
+ Remotes.BlockRequest.OnServerEvent:Connect(function(p,on) if typeof(on)=="boolean" then self.Blocking[p]=on end end)
+ Remotes.DashRequest.OnServerEvent:Connect(function(p) local c=p.Character; local r=root(c); local h=c and c:FindFirstChildOfClass("Humanoid"); if not r or not h then return end; local now=os.clock(); self.Cooldowns[p]=self.Cooldowns[p] or {}; if now-(self.Cooldowns[p].Dash or 0)&lt;2 then return end; self.Cooldowns[p].Dash=now; r.AssemblyLinearVelocity=r.CFrame.LookVector*65+Vector3.new(0,8,0) end)
+ Remotes.CombatRequest.OnServerEvent:Connect(function(p,kind,key)
+  if kind~="M1" then return end
+  local c=p.Character; local r=root(c); local h=c and c:FindFirstChildOfClass("Humanoid"); if not r or not h or h.Health&lt;=0 then return end
+  self.Cooldowns[p]=self.Cooldowns[p] or {}; local now=os.clock(); if now-(self.Cooldowns[p].M1 or 0)&lt;0.32 then return end; self.Cooldowns[p].M1=now
+  local target,dist
+  local candidates=workspace:GetChildren(); local npcFolder=workspace:FindFirstChild("NPCs"); if npcFolder then for _,n in ipairs(npcFolder:GetChildren()) do table.insert(candidates,n) end end; for _,m in ipairs(candidates) do local th=m:FindFirstChildOfClass("Humanoid"); local tr=root(m); if th and tr and m~=c and th.Health&gt;0 then local d=(tr.Position-r.Position).Magnitude; if d&lt;=9 and (not dist or d&lt;dist) then target=m; dist=d end end end
+  if target then self:Damage(p,target,12) end
+ end)
+ Remotes.AbilityRequest.OnServerEvent:Connect(function(p,key) self:UseAbility(p,key) end)
+end
+function Combat:Damage(p,target,amount)
+ local th=target and target:FindFirstChildOfClass("Humanoid"); if not th or th.Health&lt;=0 then return end
+ local victim=Players:GetPlayerFromCharacter(target)
+ if victim then if not GameConfig.PvPEnabled or victim==p or self.Blocking[victim] then return end end
+ if self.Blocking[p] then return end
+ th:TakeDamage(math.max(1,amount))
+ if self.NPCService then self.NPCService:TagDamage(target,p) end
+end
+function Combat:UseAbility(p,key)
+ local d=self.Data:Get(p); local c=p.Character; local r=c and c:FindFirstChild("HumanoidRootPart"); if not d or not r then return end
+ local AuraConfig=require(ReplicatedStorage.Modules.AuraConfig); local aura=AuraConfig.Auras[d.Aura]; local skill=aura and aura.Skills[key]; if not skill then return end
+ self.Cooldowns[p]=self.Cooldowns[p] or {}; local now=os.clock(); local cd="Aura_"..key; if now-(self.Cooldowns[p][cd] or 0)&lt;skill.Cooldown then return end; self.Cooldowns[p][cd]=now
+ local center=r.Position+r.CFrame.LookVector*math.min(skill.Range,14)
+ if skill.Kind=="Dash" or skill.Kind=="Dive" or skill.Kind=="TeleportStrike" then r.AssemblyLinearVelocity=r.CFrame.LookVector*75+Vector3.new(0,12,0) end
+ if skill.Kind=="HealPulse" then local hum=c:FindFirstChildOfClass("Humanoid"); if hum then hum.Health=math.min(hum.MaxHealth,hum.Health+skill.Damage) end end
+ local candidates=workspace:GetChildren(); local npcFolder=workspace:FindFirstChild("NPCs"); if npcFolder then for _,n in ipairs(npcFolder:GetChildren()) do table.insert(candidates,n) end end; for _,m in ipairs(candidates) do local th=m:FindFirstChildOfClass("Humanoid"); local tr=m:FindFirstChild("HumanoidRootPart"); if th and tr and m~=c and th.Health&gt;0 and (tr.Position-center).Magnitude&lt;=skill.Radius then self:Damage(p,m,skill.Damage) end end
+ self.Remotes.FX:FireAllClients(center,skill.Kind,skill.Radius)
+end
+return Combat
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX43388353721">
+        <Properties>
+          <string name="Name">AuraService.lua</string>
+          <ProtectedString name="Source">local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local AuraConfig=require(ReplicatedStorage.Modules.AuraConfig)
+local Aura={}
+function Aura:Init(Data,Progression,Remotes)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes
+ Remotes.EquipAura.OnServerEvent:Connect(function(p,name)
+  local d=Data:Get(p); if not d or type(name)~="string" or not d.OwnedAuras[name] or not AuraConfig.Auras[name] then return end
+  d.Aura=name; p:SetAttribute("Aura",name); self:GiveWeapon(p,name); Progression:Sync(p)
+ end)
+end
+function Aura:GiveWeapon(p,name)
+ local c=p.Character; if not c then return end
+ local cfg=AuraConfig.Auras[name]; if not cfg then return end
+ local backpack=p:FindFirstChildOfClass("Backpack"); if not backpack then return end
+ for _,container in ipairs({backpack,c}) do for _,v in ipairs(container:GetChildren()) do if v:IsA("Tool") and v:GetAttribute("AuraWeapon") then v:Destroy() end end end
+ local tool=Instance.new("Tool"); tool.Name=cfg.Weapon; tool.RequiresHandle=true; tool:SetAttribute("AuraWeapon",true)
+ local handle=Instance.new("Part"); handle.Name="Handle"; handle.Size=Vector3.new(0.35,4,0.35); handle.Material=Enum.Material.Neon; handle.Color=Color3.fromRGB(255,190,70); handle.Parent=tool; tool.Parent=backpack
+end
+return Aura
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX516414839666">
+        <Properties>
+          <string name="Name">GachaService.lua</string>
+          <ProtectedString name="Source">local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local AuraConfig=require(ReplicatedStorage.Modules.AuraConfig)
+local GameConfig=require(ReplicatedStorage.Modules.GameConfig)
+local Gacha={Busy={}}
+function Gacha:Init(Data,Progression,Remotes)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes
+ Remotes.GachaRequest.OnServerEvent:Connect(function(p,action)
+  if action~="Roll" or self.Busy[p] then return end; self.Busy[p]=true
+  local d=Data:Get(p); if not d then self.Busy[p]=nil; return end
+  if d.Money&lt;GameConfig.GachaPrice then Remotes.Notify:FireClient(p,"Dinheiro insuficiente.","Error"); self.Busy[p]=nil; return end
+  d.Money-=GameConfig.GachaPrice
+  local roll=math.random()*AuraConfig.TotalChance; local selected
+  for name,cfg in pairs(AuraConfig.Auras) do roll-=cfg.Chance; if roll&lt;=0 then selected=name; break end end
+  selected=selected or "Void"
+  if d.OwnedAuras[selected] then d.Money+=GameConfig.DuplicateCompensation; Remotes.Notify:FireClient(p,"Aura repetida: +"..GameConfig.DuplicateCompensation.." de compensação.","Info")
+  else d.OwnedAuras[selected]=true; Remotes.Notify:FireClient(p,"Você recebeu a aura "..selected.."!","Success") end
+  self.Progression:Sync(p); Remotes.GachaResult:FireClient(p,selected); self.Busy[p]=nil
+ end)
+end
+return Gacha
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX9000889257">
+        <Properties>
+          <string name="Name">MissionService.lua</string>
+          <ProtectedString name="Source">local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local Config=require(ReplicatedStorage.Modules.MissionConfig)
+local Mission={}
+function Mission:Init(Data,Progression,Remotes)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes
+ Remotes.MissionRequest.OnServerEvent:Connect(function(p,action,id)
+  local d=Data:Get(p); local m=Config[id]; if not d or not m then return end
+  if action=="Accept" and d.ActiveMission=="" and d.Level&gt;=m.RequiredLevel then d.ActiveMission=id; d.MissionProgress=0; Remotes.Notify:FireClient(p,"Missão aceita: "..m.Name,"Success")
+  elseif action=="Claim" and d.ActiveMission==id and d.MissionProgress&gt;=m.Amount then d.ActiveMission=""; d.MissionProgress=0; Progression:AddXP(p,m.XP); Progression:AddMoney(p,m.Money); Remotes.Notify:FireClient(p,"Missão concluída!","Success") end
+  Progression:Sync(p)
+ end)
+end
+function Mission:OnNPCDefeated(p,npcType)
+ local d=self.Data:Get(p); if not d or d.ActiveMission=="" then return end
+ local m=Config[d.ActiveMission]; if m and m.Target==npcType then d.MissionProgress=math.min(m.Amount,d.MissionProgress+1); self.Progression:Sync(p); self.Remotes.Notify:FireClient(p,"Progresso: "..d.MissionProgress.."/"..m.Amount,"Info") end
+end
+return Mission
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX376422019978">
+        <Properties>
+          <string name="Name">NPCService.lua</string>
+          <ProtectedString name="Source">local Players=game:GetService("Players")
+local PathfindingService=game:GetService("PathfindingService")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local Config=require(ReplicatedStorage.Modules.NPCConfig)
+local NPCService={DamageOwners={}}
+local function makePart(model,name,size,pos,color)
+ local p=Instance.new("Part"); p.Name=name; p.Size=size; p.Position=pos; p.Color=color; p.Anchored=false; p.CanCollide=(name~="HumanoidRootPart"); p.Parent=model; return p
+end
+function NPCService:CreateRig(name,position,kind)
+ local model=Instance.new("Model"); model.Name=name; model:SetAttribute("AdventureNPC",true); model:SetAttribute("NPCType",kind); model:SetAttribute("Level",Config[kind].Level or 1)
+ local root=makePart(model,"HumanoidRootPart",Vector3.new(2,2,1),position,Color3.new(1,1,1)); root.Transparency=1; root.CanCollide=false
+ local torso=makePart(model,"Torso",Vector3.new(2,2,1),position,Color3.fromRGB(65,75,95)); local head=makePart(model,"Head",Vector3.new(2,1,1),position+Vector3.new(0,1.5,0),Color3.fromRGB(230,190,150))
+ local la=makePart(model,"Left Arm",Vector3.new(1,2,1),position+Vector3.new(-1.5,0,0),torso.Color); local ra=makePart(model,"Right Arm",Vector3.new(1,2,1),position+Vector3.new(1.5,0,0),torso.Color)
+ local ll=makePart(model,"Left Leg",Vector3.new(1,2,1),position+Vector3.new(-0.5,-2,0),Color3.fromRGB(35,40,55)); local rl=makePart(model,"Right Leg",Vector3.new(1,2,1),position+Vector3.new(0.5,-2,0),ll.Color)
+ local function motor(a,b,name,offset) local m=Instance.new("Motor6D"); m.Name=name; m.Part0=a; m.Part1=b; m.C0=offset; m.Parent=a end
+ motor(root,torso,"RootJoint",CFrame.new()); motor(torso,head,"Neck",CFrame.new(0,1.5,0)); motor(torso,la,"Left Shoulder",CFrame.new(-1.5,0.5,0)); motor(torso,ra,"Right Shoulder",CFrame.new(1.5,0.5,0)); motor(torso,ll,"Left Hip",CFrame.new(-0.5,-1,0)); motor(torso,rl,"Right Hip",CFrame.new(0.5,-1,0))
+ local hum=Instance.new("Humanoid"); hum.MaxHealth=Config[kind].MaxHealth or 100; hum.Health=hum.MaxHealth; hum.WalkSpeed=Config[kind].WalkSpeed or 0; hum.DisplayName=Config[kind].DisplayName or name; hum.Parent=model
+ model.PrimaryPart=root; model.Parent=workspace:FindFirstChild("NPCs") or workspace
+ local prompt=Instance.new("ProximityPrompt"); prompt.ActionText=kind=="Gacha" and "Abrir roleta" or "Conversar"; prompt.ObjectText=Config[kind].DisplayName or name; prompt.MaxActivationDistance=12; prompt.Parent=head
+ if kind=="Gacha" then prompt.Triggered:Connect(function(p) self.Remotes.OpenGacha:FireClient(p) end)
+ elseif kind=="QuestGiver" then prompt.Triggered:Connect(function(p) self.Remotes.OpenMissions:FireClient(p) end) end
+ if kind=="Enemy" then hum.Died:Connect(function() local owner=self.DamageOwners[model]; if owner and owner.Parent then self.Progression:AddXP(owner,Config.Enemy.XP); self.Progression:AddMoney(owner,Config.Enemy.Money); self.Mission:OnNPCDefeated(owner,"Bandit") end; self.DamageOwners[model]=nil; task.delay(Config.Enemy.Respawn,function() if workspace then self:CreateRig("Bandit",position,"Enemy") end end) end); task.spawn(function() self:RunAI(model) end) end
+ return model
+end
+function NPCService:TagDamage(model,p) if model and model:GetAttribute("AdventureNPC") then self.DamageOwners[model]=p end end
+function NPCService:RunAI(model)
+ local cfg=Config.Enemy; local hum=model:FindFirstChildOfClass("Humanoid"); local root=model:FindFirstChild("HumanoidRootPart"); local last=0
+ while model.Parent and hum and hum.Health&gt;0 do task.wait(0.4); local target,dist
+  for _,p in ipairs(Players:GetPlayers()) do local c=p.Character; local r=c and c:FindFirstChild("HumanoidRootPart"); local h=c and c:FindFirstChildOfClass("Humanoid"); if r and h and h.Health&gt;0 then local d=(r.Position-root.Position).Magnitude; if d&lt;cfg.DetectionRange and (not dist or d&lt;dist) then target=c; dist=d end end end
+  if target then local tr=target.HumanoidRootPart; if dist&gt;cfg.AttackRange then hum:MoveTo(tr.Position) elseif os.clock()-last&gt;=cfg.AttackCooldown then last=os.clock(); target.Humanoid:TakeDamage(cfg.Damage) end end
+ end
+end
+function NPCService:Init(Data,Progression,Remotes,Mission)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes; self.Mission=Mission
+ local folder=workspace:FindFirstChild("NPCs") or Instance.new("Folder"); folder.Name="NPCs"; folder.Parent=workspace
+ self:CreateRig("Aura Dealer",Vector3.new(0,4,12),"Gacha")
+ self:CreateRig("Mission Scout",Vector3.new(0,4,-12),"QuestGiver")
+ self:CreateRig("Bandit",Vector3.new(24,4,0),"Enemy")
+end
+return NPCService
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX786790083312">
+        <Properties>
+          <string name="Name">ClanService.lua</string>
+          <ProtectedString name="Source">local DataStoreService=game:GetService("DataStoreService")
+local Players=game:GetService("Players")
+local Store=DataStoreService:GetDataStore("AdventureRPG_Clans_v1")
+local Clan={Invites={}}
+function Clan:Init(Data,Progression,Remotes)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes
+ Remotes.ClanRequest.OnServerEvent:Connect(function(p,action,arg)
+  local d=Data:Get(p); if not d then return end
+  if action=="Create" and d.Clan=="" and type(arg)=="string" and #arg&gt;=3 and #arg&lt;=20 then
+   local key="c_"..string.lower(arg); local ok=pcall(function() Store:UpdateAsync(key,function(old) if old then return old end; return {Name=arg,Leader=p.UserId,Members={p.UserId}} end) end)
+   if ok then d.Clan=arg; Progression:Sync(p); Remotes.Notify:FireClient(p,"Clã criado.","Success") end
+  elseif action=="Invite" and d.Clan~="" and type(arg)=="number" then local target=Players:GetPlayerByUserId(arg); if target and target~=p then self.Invites[target.UserId]={Clan=d.Clan,From=p.UserId}; Remotes.Notify:FireClient(target,"Você recebeu convite para "..d.Clan,"Info") end
+  elseif action=="Accept" then local inv=self.Invites[p.UserId]; if inv and d.Clan=="" then d.Clan=inv.Clan; self.Invites[p.UserId]=nil; Progression:Sync(p) end
+  elseif action=="Decline" then self.Invites[p.UserId]=nil
+  elseif action=="Leave" and d.Clan~="" then d.Clan=""; Progression:Sync(p) end
+ end)
+end
+return Clan
+</ProtectedString>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="RBX406930792677">
+        <Properties>
+          <string name="Name">AdminService.lua</string>
+          <ProtectedString name="Source">local Players=game:GetService("Players")
+local DataStoreService=game:GetService("DataStoreService")
+local MessagingService=game:GetService("MessagingService")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local GameConfig=require(ReplicatedStorage.Modules.GameConfig)
+local BanStore=DataStoreService:GetDataStore("AdventureRPG_Bans_v1")
+local Admin={}
+function Admin:IsAdmin(p) if p.UserId==GameConfig.OwnerUserId and GameConfig.OwnerUserId~=0 then return true end; for _,id in ipairs(GameConfig.AdminUserIds) do if p.UserId==id then return true end end; return false end
+function Admin:Find(name) name=string.lower(name or ""); for _,p in ipairs(Players:GetPlayers()) do if string.sub(string.lower(p.Name),1,#name)==name then return p end end end
+function Admin:Init(Data,Progression,Remotes)
+ self.Data=Data; self.Progression=Progression; self.Remotes=Remotes
+ Remotes.AdminRequest.OnServerEvent:Connect(function(p,action,targetName,arg)
+  if not self:IsAdmin(p) then return end
+  local t=self:Find(targetName)
+  if action=="Announce" then Remotes.Announcement:FireAllClients(tostring(targetName))
+  elseif action=="Kick" and t then t:Kick(tostring(arg or "Expulso pela administração"))
+  elseif action=="Ban" and t then pcall(function() BanStore:SetAsync("u_"..t.UserId,{Reason=tostring(arg or "Banido"),At=os.time()}) end); t:Kick("Banido: "..tostring(arg or "Sem motivo"))
+  elseif action=="Heal" and t and t.Character then local h=t.Character:FindFirstChildOfClass("Humanoid"); if h then h.Health=h.MaxHealth end
+  elseif action=="Invisible" and t and t.Character then for _,v in ipairs(t.Character:GetDescendants()) do if v:IsA("BasePart") then v.Transparency=1 elseif v:IsA("Decal") then v.Transparency=1 end end
+  elseif action=="XP" and t then self.Progression:AddXP(t,tonumber(arg) or 0)
+  elseif action=="Money" and t then self.Progression:AddMoney(t,tonumber(arg) or 0)
+  elseif action=="Level" and t then self.Progression:SetLevel(t,tonumber(arg) or 1)
+  elseif action=="Restart" then pcall(function() MessagingService:PublishAsync("AdventureRPG_Restart","restart") end); for _,plr in ipairs(Players:GetPlayers()) do plr:Kick("Servidor reiniciando. Entre novamente.") end end
+ end)
+ Players.PlayerAdded:Connect(function(p) local ok,ban=pcall(function() return BanStore:GetAsync("u_"..p.UserId) end); if ok and ban then p:Kick("Banido: "..tostring(ban.Reason)) end end)
+ for _,p in ipairs(Players:GetPlayers()) do task.spawn(function() local ok,ban=pcall(function() return BanStore:GetAsync("u_"..p.UserId) end); if ok and ban then p:Kick("Banido: "..tostring(ban.Reason)) end end) end
+ pcall(function() MessagingService:SubscribeAsync("AdventureRPG_Restart",function() for _,plr in ipairs(Players:GetPlayers()) do plr:Kick("Servidor reiniciando") end end) end)
+ Players.PlayerAdded:Connect(function(p) p.Chatted:Connect(function(msg) if not self:IsAdmin(p) then return end; local a=string.split(msg," "); local cmd=string.lower(a[1] or ""); local target=a[2]; local rest=table.concat(a," ",3)
+  if cmd=="/annc" then Remotes.Announcement:FireAllClients(table.concat(a," ",2))
+  elseif cmd=="/kick" then Remotes.AdminRequest:FireClient(p,"OpenPunish")
+  elseif cmd=="/heal" then Remotes.AdminRequest:FireClient(p,"Heal",target)
+  elseif cmd=="/xp" then local t=self:Find(a[4]); if t then self.Progression:AddXP(t,tonumber(a[3]) or 0) end
+  elseif cmd=="/money" then local t=self:Find(a[4]); if t then self.Progression:AddMoney(t,tonumber(a[3]) or 0) end
+  elseif cmd=="/level" then local t=self:Find(a[4]); if t then self.Progression:SetLevel(t,tonumber(a[3]) or 1) end
+  elseif cmd=="/punish" then Remotes.AdminRequest:FireClient(p,"OpenPunish") end
+ end) end)
+end
+return Admin
+</ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Script" referent="RBX667670750824">
+      <Properties>
+        <string name="Name">Bootstrap</string>
+        <ProtectedString name="Source">local RS=game:GetService("ReplicatedStorage")
+local function waitFor(path) local x=RS; for _,n in ipairs(path) do x=x:WaitForChild(n) end; return x end
+local remotes=waitFor({"Remotes"})
+local function rem(name,class) local v=remotes:FindFirstChild(name); if not v then v=Instance.new(class); v.Name=name; v.Parent=remotes end; return v end
+local R={}
+for _,n in ipairs({"CombatRequest","AbilityRequest","BlockRequest","DashRequest","GachaRequest","GachaResult","MissionRequest","ClanRequest","AdminRequest","EquipAura","StateUpdate","Notify","FX","OpenGacha","OpenMissions","Announcement"}) do R[n]=rem(n,"RemoteEvent") end
+R.GetState=rem("GetState","RemoteFunction")
+local function service(name) return require(script.Parent.Services:WaitForChild(name)) end
+local Data=service("DataService"); Data:Init()
+local Progression=service("ProgressionService"); Progression:Init(Data,R)
+local Mission=service("MissionService"); Mission:Init(Data,Progression,R)
+local NPC=service("NPCService"); NPC:Init(Data,Progression,R,Mission)
+local Combat=service("CombatService"); Combat:Init(Data,Progression,R,NPC)
+local Aura=service("AuraService"); Aura:Init(Data,Progression,R)
+local Gacha=service("GachaService"); Gacha:Init(Data,Progression,R)
+local Clan=service("ClanService"); Clan:Init(Data,Progression,R)
+local Admin=service("AdminService"); Admin:Init(Data,Progression,R)
+print("[Adventure RPG] Systems initialized")
+</ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="RBX865269485599">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="RBX308266471944">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="RBX290683618003">
+        <Properties>
+          <string name="Name">AdventureClient</string>
+          <ProtectedString name="Source">local Players=game:GetService("Players")
+local UIS=game:GetService("UserInputService")
+local RS=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local player=Players.LocalPlayer; local R=RS:WaitForChild("Remotes")
+local gui=Instance.new("ScreenGui"); gui.Name="AdventureInterface"; gui.ResetOnSpawn=false; gui.IgnoreGuiInset=false; gui.Parent=player:WaitForChild("PlayerGui")
+local function corner(obj,r) local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,r or 8); c.Parent=obj end
+local function label(parent,text,size,pos,fontsize) local l=Instance.new("TextLabel"); l.BackgroundTransparency=1; l.Text=text; l.TextColor3=Color3.fromRGB(245,235,210); l.Font=Enum.Font.GothamSemibold; l.TextSize=fontsize or 14; l.Size=size; l.Position=pos; l.Parent=parent; return l end
+local function button(parent,text,pos,size,callback) local b=Instance.new("TextButton"); b.Text=text; b.Size=size; b.Position=pos; b.BackgroundColor3=Color3.fromRGB(55,47,35); b.TextColor3=Color3.fromRGB(255,218,140); b.Font=Enum.Font.GothamBold; b.TextSize=14; b.AutoButtonColor=true; b.Parent=parent; corner(b,8); b.Activated:Connect(callback); return b end
+local panel=Instance.new("Frame"); panel.Name="HUD"; panel.Size=UDim2.fromOffset(270,92); panel.Position=UDim2.new(0,14,0,14); panel.BackgroundColor3=Color3.fromRGB(20,22,29); panel.Parent=gui; corner(panel,12)
+label(panel,"ADVENTURE RPG",UDim2.new(1,-20,0,24),UDim2.fromOffset(10,6),15)
+local stats=label(panel,"Nível 1  •  $0",UDim2.new(1,-20,0,20),UDim2.fromOffset(10,31),13)
+local xpBack=Instance.new("Frame"); xpBack.Size=UDim2.new(1,-20,0,12); xpBack.Position=UDim2.fromOffset(10,62); xpBack.BackgroundColor3=Color3.fromRGB(55,57,65); xpBack.Parent=panel; corner(xpBack,6)
+local xpFill=Instance.new("Frame"); xpFill.Size=UDim2.new(0,0,1,0); xpFill.BackgroundColor3=Color3.fromRGB(218,165,75); xpFill.Parent=xpBack; corner(xpFill,6)
+local menu=Instance.new("Frame"); menu.Size=UDim2.fromOffset(150,250); menu.Position=UDim2.new(0,14,0,118); menu.BackgroundColor3=Color3.fromRGB(20,22,29); menu.Parent=gui; corner(menu,12)
+local pages=Instance.new("Frame"); pages.Size=UDim2.fromOffset(310,260); pages.Position=UDim2.new(0,174,0,118); pages.BackgroundColor3=Color3.fromRGB(20,22,29); pages.Visible=false; pages.Parent=gui; corner(pages,12)
+local pageTitle=label(pages,"",UDim2.new(1,-20,0,28),UDim2.fromOffset(10,8),16)
+local pageBody=label(pages,"",UDim2.new(1,-20,1,-50),UDim2.fromOffset(10,42),13); pageBody.TextWrapped=true; pageBody.TextYAlignment=Enum.TextYAlignment.Top
+local function show(title,body) pages.Visible=true; pageTitle.Text=title; pageBody.Text=body end
+button(menu,"Auras",UDim2.fromOffset(8,8),UDim2.new(1,-16,0,34),function() show("AURAS","Equipe uma aura que você possui usando os botões abaixo."); local y=44; for name,_ in pairs(require(RS.Modules.AuraConfig).Auras) do button(pages,name,UDim2.fromOffset(10,y),UDim2.fromOffset(135,28),function() R.EquipAura:FireServer(name) end); y+=32 end end)
+button(menu,"Missões",UDim2.fromOffset(8,48),UDim2.new(1,-16,0,34),function() show("MISSÕES","Fale com o Mission Scout no mapa para aceitar ou concluir missões.") end)
+button(menu,"Clãs",UDim2.fromOffset(8,88),UDim2.new(1,-16,0,34),function()
+ show("CLÃS","Crie um clã, convide por UserId ou aceite um convite recebido.")
+ local create=Instance.new("TextBox"); create.PlaceholderText="Nome do clã"; create.Text=""; create.Size=UDim2.fromOffset(135,30); create.Position=UDim2.fromOffset(10,52); create.Parent=pages; corner(create,6)
+ button(pages,"Criar",UDim2.fromOffset(155,52),UDim2.fromOffset(90,30),function() R.ClanRequest:FireServer("Create",create.Text) end)
+ local invite=Instance.new("TextBox"); invite.PlaceholderText="UserId para convidar"; invite.Text=""; invite.Size=UDim2.fromOffset(135,30); invite.Position=UDim2.fromOffset(10,90); invite.Parent=pages; corner(invite,6)
+ button(pages,"Convidar",UDim2.fromOffset(155,90),UDim2.fromOffset(90,30),function() R.ClanRequest:FireServer("Invite",tonumber(invite.Text)) end)
+ button(pages,"Aceitar convite",UDim2.fromOffset(10,130),UDim2.fromOffset(135,30),function() R.ClanRequest:FireServer("Accept") end)
+ button(pages,"Recusar",UDim2.fromOffset(155,130),UDim2.fromOffset(90,30),function() R.ClanRequest:FireServer("Decline") end)
+ button(pages,"Sair do clã",UDim2.fromOffset(10,170),UDim2.fromOffset(135,30),function() R.ClanRequest:FireServer("Leave") end)
+ end)
+button(menu,"Controles",UDim2.fromOffset(8,128),UDim2.new(1,-16,0,34),function() show("CONTROLES","M1: ataque • Z/X/C/V/F: habilidades • Q: dash • G: bloquear. Em celular, use os botões de ação na tela.") end)
+button(menu,"Fechar",UDim2.fromOffset(8,168),UDim2.new(1,-16,0,34),function() pages.Visible=false end)
+local function notify(msg) local n=label(gui,msg,UDim2.fromOffset(340,34),UDim2.new(0.5,-170,0,20),15); n.BackgroundTransparency=0.15; n.BackgroundColor3=Color3.fromRGB(25,27,34); corner(n,8); task.delay(3,function() n:Destroy() end) end
+R.Notify.OnClientEvent:Connect(function(msg) notify(tostring(msg)) end)
+R.Announcement.OnClientEvent:Connect(function(msg) notify("ANÚNCIO: "..tostring(msg)) end)
+R.OpenGacha.OnClientEvent:Connect(function() show("ROleta DE AURAS","Preço: 250 moedas. Confirme para sortear."); button(pages,"GIRAR — $250",UDim2.fromOffset(10,70),UDim2.fromOffset(180,42),function() R.GachaRequest:FireServer("Roll") end) end)
+R.GachaResult.OnClientEvent:Connect(function(name) notify("Aura recebida: "..name) end)
+R.AdminRequest.OnClientEvent:Connect(function(action)
+ if action~="OpenPunish" then return end
+ show("ADMINISTRAÇÃO / PUNISH","Ferramenta restrita a UserIds autorizados no servidor.")
+ local target=Instance.new("TextBox"); target.PlaceholderText="Nome do jogador"; target.Text=""; target.Size=UDim2.fromOffset(130,30); target.Position=UDim2.fromOffset(10,55); target.Parent=pages; corner(target,6)
+ local reason=Instance.new("TextBox"); reason.PlaceholderText="Motivo"; reason.Text=""; reason.Size=UDim2.fromOffset(130,30); reason.Position=UDim2.fromOffset(150,55); reason.Parent=pages; corner(reason,6)
+ button(pages,"Kick",UDim2.fromOffset(10,100),UDim2.fromOffset(70,30),function() R.AdminRequest:FireServer("Kick",target.Text,reason.Text) end)
+ button(pages,"Banir",UDim2.fromOffset(90,100),UDim2.fromOffset(70,30),function() R.AdminRequest:FireServer("Ban",target.Text,reason.Text) end)
+ button(pages,"Curar",UDim2.fromOffset(170,100),UDim2.fromOffset(70,30),function() R.AdminRequest:FireServer("Heal",target.Text) end)
+ end)
+R.OpenMissions.OnClientEvent:Connect(function() show("MISSÕES","Bandit Hunt: derrote 5 bandidos. Advanced Hunt: derrote 10. Use os botões para aceitar."); button(pages,"Aceitar Bandit Hunt",UDim2.fromOffset(10,80),UDim2.fromOffset(190,32),function() R.MissionRequest:FireServer("Accept","BanditHunt") end); button(pages,"Resgatar Bandit Hunt",UDim2.fromOffset(10,118),UDim2.fromOffset(190,32),function() R.MissionRequest:FireServer("Claim","BanditHunt") end); button(pages,"Aceitar Advanced",UDim2.fromOffset(10,156),UDim2.fromOffset(190,32),function() R.MissionRequest:FireServer("Accept","AdvancedHunt") end) end)
+R.StateUpdate.OnClientEvent:Connect(function(s) if not s then return end; stats.Text="Nível "..s.Level.."  •  $"..s.Money; xpFill:TweenSize(UDim2.new(math.clamp(s.XP/math.max(1,s.XPToNext),0,1),0,1,0),Enum.EasingDirection.Out,Enum.EasingStyle.Quad,0.25,true) end)
+task.spawn(function() for _=1,10 do local ok,s=pcall(function() return R.GetState:InvokeServer() end); if ok and s then stats.Text="Nível "..s.Level.."  •  $"..s.Money; xpFill.Size=UDim2.new(math.clamp(s.XP/math.max(1,s.XPToNext),0,1),0,1,0); break end; task.wait(1) end end)
+UIS.InputBegan:Connect(function(input,processed) if processed then return end; if input.UserInputType==Enum.UserInputType.MouseButton1 then R.CombatRequest:FireServer("M1") elseif input.KeyCode==Enum.KeyCode.Q then R.DashRequest:FireServer() elseif input.KeyCode==Enum.KeyCode.G then R.BlockRequest:FireServer(true) elseif input.KeyCode==Enum.KeyCode.Z or input.KeyCode==Enum.KeyCode.X or input.KeyCode==Enum.KeyCode.C or input.KeyCode==Enum.KeyCode.V or input.KeyCode==Enum.KeyCode.F then R.AbilityRequest:FireServer(input.KeyCode.Name) end end)
+UIS.InputEnded:Connect(function(input) if input.KeyCode==Enum.KeyCode.G then R.BlockRequest:FireServer(false) end end)
+-- Controles touch explícitos
+if UIS.TouchEnabled then local touch=Instance.new("Frame"); touch.Size=UDim2.fromOffset(210,170); touch.Position=UDim2.new(1,-220,1,-180); touch.BackgroundTransparency=1; touch.Parent=gui; local keys={"M1","Q","Z","X","C","V","F","G"}; for i,k in ipairs(keys) do local x=((i-1)%3)*68; local y=math.floor((i-1)/3)*55; button(touch,k,UDim2.fromOffset(x,y),UDim2.fromOffset(62,48),function() if k=="M1" then R.CombatRequest:FireServer("M1") elseif k=="Q" then R.DashRequest:FireServer() elseif k=="G" then R.BlockRequest:FireServer(true); task.delay(0.7,function() R.BlockRequest:FireServer(false) end) else R.AbilityRequest:FireServer(k) end end) end end
+</ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="RBX969632021568">
+    <Properties>
+      <string name="Name">Workspace</string>
+    </Properties>
+    <Item class="Folder" referent="RBX701523968549">
+      <Properties>
+        <string name="Name">Maps</string>
+      </Properties>
+    </Item>
+    <Item class="Folder" referent="RBX136160611931">
+      <Properties>
+        <string name="Name">NPCs</string>
+      </Properties>
+    </Item>
+    <Item class="SpawnLocation" referent="RBX735369967380">
+      <Properties>
+        <string name="Name">AdventureSpawn</string>
+        <Vector3 name="Size">
+          <X>6</X>
+          <Y>1</Y>
+          <Z>6</Z>
+        </Vector3>
+        <Vector3 name="Position">
+          <X>0</X>
+          <Y>2</Y>
+          <Z>0</Z>
+        </Vector3>
+        <bool name="Anchored">true</bool>
+        <bool name="Neutral">true</bool>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
